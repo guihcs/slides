@@ -1,0 +1,62 @@
+<svg class="slide-container"
+     (click)="click($event)"
+
+>
+  @for (element of elements(); track element.id) {
+    <polygon
+      [attr.points]="element.points"
+      [attr.style]="element.style"
+      (pointerdown)="elementPointerDown(element)"
+      (click)="selectElement(element)"
+    />
+  }
+  @if (selectedElement) {
+    <line class="select-line"
+      [attr.x1]="selectedElement.position.x"
+      [attr.y1]="selectedElement.position.y"
+      [attr.x2]="selectedElement.position.x + selectedElement.width"
+      [attr.y2]="selectedElement.position.y"
+      [style.--line-cursor]="'ns-resize'"
+      (pointerdown)="cornerPointerDown(1)"
+    />
+    <line class="select-line"
+          [attr.x1]="selectedElement.position.x + selectedElement.width"
+          [attr.y1]="selectedElement.position.y"
+          [attr.x2]="selectedElement.position.x + selectedElement.width"
+          [attr.y2]="selectedElement.position.y + selectedElement.height"
+          [style.--line-cursor]="'ew-resize'"
+          (pointerdown)="cornerPointerDown(3)"
+    />
+    <line class="select-line"
+          [attr.x1]="selectedElement.position.x"
+          [attr.y1]="selectedElement.position.y + selectedElement.height"
+          [attr.x2]="selectedElement.position.x + selectedElement.width"
+          [attr.y2]="selectedElement.position.y + selectedElement.height"
+          [style.--line-cursor]="'ns-resize'"
+          (pointerdown)="cornerPointerDown(5)"
+    />
+    <line class="select-line"
+          [attr.x1]="selectedElement.position.x"
+          [attr.y1]="selectedElement.position.y"
+          [attr.x2]="selectedElement.position.x"
+          [attr.y2]="selectedElement.position.y + selectedElement.height"
+          [style.--line-cursor]="'ew-resize'"
+          (pointerdown)="cornerPointerDown(7)"
+    />
+
+    @for (corner of selectedBoundingBoxPoints(); track corner.id) {
+      <circle class="corner" r="10" [attr.cx]="corner.x"
+              [attr.cy]="corner.y"
+              fill="white"
+              stroke="gray"
+              stroke-width="3"
+              [style.--corner-cursor]="getResizeCursor(corner.id)"
+              (pointerdown)="cornerPointerDown(corner.id * 2)"
+      />
+
+
+    }
+
+
+  }
+</svg>
